@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Enterprise | Public & Private Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="portal-container" id="portalContainer">
+        
+        <!-- ================= PUBLIC CARD (대외) ================= -->
+        <div class="card card-public" id="publicCard">
+            <div class="card-bg"></div>
+            <div class="card-content">
+                <header class="card-header">
+                    <div class="brand">
+                        <div class="logo-icon public-logo"><i data-lucide="globe"></i></div>
+                        <span>NEXUS GLOBAL</span>
+                    </div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn" id="themeToggleBtn" title="다크모드 토글">
+                            <i data-lucide="moon" id="themeIcon"></i>
+                        </button>
+                        <span class="badge public-badge"><i data-lucide="shield-check"></i> PUBLIC PORTAL</span>
+                    </div>
+                </header>
+
+                <div class="hero-body">
+                    <div class="tagline">Empowering Innovation Worldwide</div>
+                    <h1>세계를 연결하는<br>개방형 혁신 플랫폼</h1>
+                    <p class="description">
+                        넥서스 글로벌은 투명성과 협력을 바탕으로 전 세계 파트너 및 고객과 함께 지속 가능한 미래를 만들어갑니다. 최신 뉴스, 제품 소개 및 오픈 이노베이션 소식을 확인하세요.
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i data-lucide="trending-up"></i>
+                            <h3>Global Reach</h3>
+                            <p>120개국 이상에서 신뢰받는 엔터프라이즈 솔루션</p>
+                        </div>
+                        <div class="feature-card">
+                            <i data-lucide="cpu"></i>
+                            <h3>Open API</h3>
+                            <p>개발자 친화적인 확장형 인프라 제공</p>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="btn btn-primary" onclick="alert('대외 서비스 페이지로 이동합니다.')">
+                            <span>솔루션 탐색</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                        <button class="btn btn-outline" onclick="alert('고객센터 및 파트너십 문의 안내')">
+                            <span>파트너십 문의</span>
+                        </button>
+                    </div>
+                </div>
+
+                <footer class="card-footer">
+                    <p>&copy; 2026 Nexus Global Inc. All rights reserved.</p>
+                    <div class="social-links">
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                        <a href="#"><i data-lucide="linkedin"></i></a>
+                        <a href="#"><i data-lucide="github"></i></a>
+                    </div>
+                </footer>
+            </div>
+            <!-- Indicator for Private side when collapsed -->
+            <div class="edge-indicator right-edge" id="publicEdgeIndicator">
+                <span class="vertical-text">INTERNAL / PRIVATE</span>
+                <i data-lucide="chevron-left"></i>
+            </div>
+        </div>
+
+        <!-- ================= PRIVATE CARD (대내) ================= -->
+        <div class="card card-private" id="privateCard">
+            <div class="card-bg"></div>
+            <div class="card-content">
+                <header class="card-header">
+                    <div class="brand">
+                        <div class="logo-icon private-logo"><i data-lucide="lock"></i></div>
+                        <span>NEXUS INTERNAL</span>
+                    </div>
+                    <span class="badge private-badge"><i data-lucide="key-round"></i> RESTRICTED ACCESS</span>
+                </header>
+
+                <div class="hero-body">
+                    <div class="tagline private-tagline">Confidential &bull; Employee Only</div>
+                    <h1>임직원 전용<br>통합 인텔리전스 센터</h1>
+                    <p class="description">
+                        사내 보안망에 오신 것을 환영합니다. 실시간 시스템 모니터링, 인사/재무 대시보드, 핵심 프로젝트 로드맵 및 보안 프로토콜을 관리하실 수 있습니다.
+                    </p>
+
+                    <div class="dashboard-preview">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>시스템 가동률</span>
+                                <span class="status-dot online"></span>
+                            </div>
+                            <div class="metric-value">99.98%</div>
+                            <div class="metric-sub text-success">+0.04% vs last week</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>보안 인증 대기</span>
+                                <span class="badge-alert">3건</span>
+                            </div>
+                            <div class="metric-value">Level 4</div>
+                            <div class="metric-sub">Zero-Trust Active</div>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="btn btn-private-primary" onclick="alert('사내 포털(SSO) 로그인 인증을 시작합니다.')">
+                            <span>사내 SSO 로그인</span>
+                            <i data-lucide="log-in"></i>
+                        </button>
+                        <button class="btn btn-private-outline" onclick="alert('IT 헬프데스크 연결')">
+                            <span>IT 보안 헬프데스크</span>
+                        </button>
+                    </div>
+                </div>
+
+                <footer class="card-footer">
+                    <p>🔒 Authorized Personnel Only &bull; IP Logged</p>
+                    <div class="security-level">SEC-LEVEL-A</div>
+                </footer>
+            </div>
+            <!-- Indicator for Public side when hovered/active -->
+            <div class="edge-indicator left-edge" id="privateEdgeIndicator">
+                <i data-lucide="chevron-right"></i>
+                <span class="vertical-text">PUBLIC PORTAL</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
