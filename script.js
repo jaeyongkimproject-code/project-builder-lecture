@@ -8,21 +8,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const publicCard = document.getElementById('publicCard');
     const privateCard = document.getElementById('privateCard');
 
-    // Optional click handlers for edge indicators to toggle view on mobile or touch devices
     const publicEdge = document.getElementById('publicEdgeIndicator');
     const privateEdge = document.getElementById('privateEdgeIndicator');
 
+    // Card Fullscreen Toggle Logic
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('a') || e.target.closest('input')) {
+                return;
+            }
+            
+            const isCurrentlyExpanded = card.classList.contains('is-expanded');
+            
+            cards.forEach(c => c.classList.remove('is-expanded'));
+            container.classList.remove('has-expanded');
+
+            if (!isCurrentlyExpanded) {
+                card.classList.add('is-expanded');
+                container.classList.add('has-expanded');
+            }
+        });
+    });
+
     if (publicEdge) {
-        publicEdge.addEventListener('click', () => {
-            privateCard.style.width = '88%';
-            publicCard.style.width = '30%';
+        publicEdge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cards.forEach(c => c.classList.remove('is-expanded'));
+            container.classList.remove('has-expanded');
+            publicCard.classList.add('is-expanded');
+            container.classList.add('has-expanded');
         });
     }
 
     if (privateEdge) {
-        privateEdge.addEventListener('click', () => {
-            publicCard.style.width = '82%';
-            privateCard.style.width = '35%';
+        privateEdge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cards.forEach(c => c.classList.remove('is-expanded'));
+            container.classList.remove('has-expanded');
+            privateCard.classList.add('is-expanded');
+            container.classList.add('has-expanded');
         });
     }
 
