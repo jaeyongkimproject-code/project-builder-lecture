@@ -515,6 +515,44 @@ body, html {
     z-index: 20;
 }
 
+.back-split-btn {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--pub-border);
+    border-radius: 8px;
+    color: var(--pub-text-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 0.5rem;
+}
+
+.card-private .back-split-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--priv-border);
+    color: var(--priv-text-main);
+}
+
+.card.is-expanded .back-split-btn {
+    display: inline-flex;
+}
+
+.back-split-btn:hover {
+    background: var(--pub-primary);
+    color: #fff;
+    border-color: var(--pub-primary);
+}
+
+.card-private .back-split-btn:hover {
+    background: var(--priv-primary);
+    color: #090d16;
+    border-color: var(--priv-primary);
+}
+
 /* Responsive */
 @media (max-width: 968px) {
     .portal-container {

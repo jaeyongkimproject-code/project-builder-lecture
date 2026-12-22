@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const publicEdge = document.getElementById('publicEdgeIndicator');
     const privateEdge = document.getElementById('privateEdgeIndicator');
 
-    // Card Fullscreen Toggle Logic
+    // Direct Navigation to Fullscreen Screen on Click (No toggle-off)
     const cards = document.querySelectorAll('.card');
     cards.forEach(card => {
         card.addEventListener('click', (e) => {
@@ -19,14 +19,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             
-            const isCurrentlyExpanded = card.classList.contains('is-expanded');
+            // If already expanded, stay on this screen
+            if (card.classList.contains('is-expanded')) {
+                return;
+            }
             
             cards.forEach(c => c.classList.remove('is-expanded'));
             container.classList.remove('has-expanded');
 
-            if (!isCurrentlyExpanded) {
-                card.classList.add('is-expanded');
-                container.classList.add('has-expanded');
+            card.classList.add('is-expanded');
+            container.classList.add('has-expanded');
+        });
+    });
+
+    // Back to Portal Split view via back buttons
+    const backButtons = document.querySelectorAll('.back-split-btn');
+    backButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cards.forEach(c => c.classList.remove('is-expanded'));
+            container.classList.remove('has-expanded');
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
             }
         });
     });
