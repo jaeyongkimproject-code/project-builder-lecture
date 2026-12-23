@@ -80,4 +80,50 @@ document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
         });
     }
+
+    // Resume Download Modal Logic
+    const resumeDownloadTrigger = document.getElementById('resumeDownloadTrigger');
+    const resumeModalOverlay = document.getElementById('resumeModalOverlay');
+    const resumeModalClose = document.getElementById('resumeModalClose');
+    const downloadWordBtn = document.getElementById('downloadWordBtn');
+    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+    if (resumeDownloadTrigger && resumeModalOverlay) {
+        resumeDownloadTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resumeModalOverlay.classList.add('is-active');
+        });
+    }
+
+    if (resumeModalClose && resumeModalOverlay) {
+        resumeModalClose.addEventListener('click', (e) => {
+            e.stopPropagation();
+            resumeModalOverlay.classList.remove('is-active');
+        });
+    }
+
+    if (resumeModalOverlay) {
+        resumeModalOverlay.addEventListener('click', (e) => {
+            if (e.target === resumeModalOverlay) {
+                resumeModalOverlay.classList.remove('is-active');
+            }
+        });
+    }
+
+    if (downloadWordBtn) {
+        downloadWordBtn.addEventListener('click', (e) => {
+            setTimeout(() => {
+                resumeModalOverlay.classList.remove('is-active');
+            }, 500);
+        });
+    }
+
+    if (downloadPdfBtn) {
+        downloadPdfBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            alert('PDF 문서 생성을 위해 인쇄창을 호출합니다. (Destination을 "PDF로 저장"으로 선택해주세요)');
+            window.print();
+            resumeModalOverlay.classList.remove('is-active');
+        });
+    }
 });
