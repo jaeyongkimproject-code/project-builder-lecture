@@ -1,12 +1,11 @@
 # Nexus Enterprise Portal - Task List
 
 ## 요청 사항 (User Request)
-- 화면 클릭시에 토글이 아닌 그 화면으로만 접근되게 변경
-- 다른 화면으로의 전환은 "INTERNAL / PRIVATE" 또는 "PUBLIC PORTAL" 인디케이터를 클릭해서 화면 전환하도록 변경
+- 대외(퍼블릭) 페이지를 한국 기본 이력서 형식으로 변경
 
 ## 작업 목록 (Task List)
-- [x] 1. README.md에 요청 사항 및 작업 목록 작성
-- [x] 2. 화면 클릭 시 토글 방지 및 해당 화면 접근 (Fullscreen 확장) 고정 구현
-- [x] 3. "INTERNAL / PRIVATE" 및 "PUBLIC PORTAL" 인디케이터 스타일링 및 화면 전환 이벤트 연결
-- [x] 4. 기능 테스트 및 검증
-- [x] 5. README.md 작업 완료 상태 업데이트 및 최종 커밋 및 푸시
+- [x] 1. README.md에 이력서 변경 요청 사항 및 작업 목록 작성
+- [ ] 2. `index.html` 내 퍼블릭 카드(Public Card)의 컨텐츠를 한국 기본 이력서 형식(인적사항, 경력 요약, 주요 프로젝트, 기술 스택, 학력/자격증)으로 수정
+- [ ] 3. `style.css`에서 이력서 레이아웃 및 스타일 세부 조정
+- [ ] 4. 기능 및 화면 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
+- [ ] 5. `README.md` 작업 완료 상태 업데이트 및 최종 커밋 및 푸시
