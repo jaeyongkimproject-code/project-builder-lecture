@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.stopPropagation();
             cards.forEach(c => c.classList.remove('is-expanded'));
             container.classList.remove('has-expanded');
-            publicCard.classList.add('is-expanded');
+            privateCard.classList.add('is-expanded');
             container.classList.add('has-expanded');
         });
     }
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.stopPropagation();
             cards.forEach(c => c.classList.remove('is-expanded'));
             container.classList.remove('has-expanded');
-            privateCard.classList.add('is-expanded');
+            publicCard.classList.add('is-expanded');
             container.classList.add('has-expanded');
         });
     }

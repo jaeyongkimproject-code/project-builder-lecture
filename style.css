@@ -553,6 +553,51 @@ body, html {
     border-color: var(--priv-primary);
 }
 
+/* Edge Indicators / Portal Switchers */
+.edge-indicator {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    opacity: 0.85;
+}
+
+.edge-indicator:hover {
+    opacity: 1;
+    width: 60px;
+}
+
+.right-edge {
+    right: 0;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: var(--priv-text-main);
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.left-edge {
+    left: 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    color: var(--pub-text-main);
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+}
+
 /* Responsive */
 @media (max-width: 968px) {
     .portal-container {
