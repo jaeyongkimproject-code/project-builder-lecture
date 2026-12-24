@@ -131,6 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const resumeDownloadTrigger = document.getElementById('resumeDownloadTrigger');
     const resumeModalOverlay = document.getElementById('resumeModalOverlay');
     const resumeModalClose = document.getElementById('resumeModalClose');
+    const downloadWordBtn = document.getElementById('downloadWordBtn');
     const downloadPdfBtn = document.getElementById('downloadPdfBtn');
 
     if (resumeDownloadTrigger && resumeModalOverlay) {
@@ -152,6 +153,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (e.target === resumeModalOverlay) {
                 resumeModalOverlay.classList.remove('is-active');
             }
+        });
+    }
+
+    if (downloadWordBtn) {
+        downloadWordBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setTimeout(() => {
+                if (resumeModalOverlay) {
+                    resumeModalOverlay.classList.remove('is-active');
+                }
+            }, 300);
         });
     }
 
