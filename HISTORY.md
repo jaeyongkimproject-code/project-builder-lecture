@@ -1,69 +1,21 @@
 # Portal Task History
 
-## 완료일: 2026-12-24 (Supabase 연동 및 원본 docx 다운로드 구현)
+## 완료일: 2026-12-24 (이력서 페이지 분리 및 Supabase 데이터 동적 연동)
 ### 요청 사항 (User Request)
-- 원본 이력서 파일(`(주)디티나우_입사지원서_김재용_20240711.docx`) 읽기 전용 보존 및 동일 서식 다운로드 연동
-- Supabase DB 연동 (`https://bxivhrzpvgjafykcchyf.supabase.co`) 설정 및 SDK 초기화
+- `index.html`에서 이력서 페이지를 `resume.html` 및 `resume.js`로 분리하고, Supabase 정규화된 테이블(`resumes`, `resume_educations`, `resume_tech_stacks`, `resume_projects`, `resume_cover_letters`) 데이터와 연동하여 동일한 UI로 실시간 렌더링하도록 구현
 
 ### 작업 목록 (Task List)
-- [x] 1. 원본 이력서(`(주)디티나우_입사지원서_김재용_20240711.docx`) 다운로드 연결 설정 (`index.html`)
-- [x] 2. Supabase SDK (`@supabase/supabase-js`) CDN 추가 및 `script.js` 내 클라이언트 초기화 구현
-- [x] 3. 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+- [x] 1. 이력서 전용 페이지 `resume.html` 작성 (기존 퍼블릭 카드 디자인 및 다운로드 모달 유지)
+- [x] 2. Supabase 클라이언트 연동 및 각 정규화된 테이블(`resumes`, `resume_educations`, `resume_tech_stacks`, `resume_projects`, `resume_cover_letters`) 데이터 비동기 조회 및 바인딩 로직 구현 (`resume.js`)
+- [x] 3. `index.html`에서 퍼블릭 카드 클릭 시 `resume.html`로 자연스럽게 이동하도록 링크 연동
+- [x] 4. 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
 
 --------------------------------------------------------------------------------
 
-## 완료일: 2026-12-24 (Supabase 연동 준비 및 동적 docx 생성)
+## 완료일: 2026-12-24 (테이블 정규화 및 생성일/수정일 추가)
 ### 요청 사항 (User Request)
-- 이력서 다운로드 시 Microsoft Word 오류("일부 콘텐츠를 읽을 수 없습니다")가 발생하지 않도록 호환성 있는 `.docx` 파일 생성 및 다운로드 구현 (관리자가 이력서 페이지 내용을 수정하면 실시간 반영)
+- Supabase 테이블을 확장성 있는 정규화된 테이블 구조로 변경하고, 생성일(`created_at`), 수정일(`updated_at`) 컬럼 및 자동 갱신 트리거 추가
 
 ### 작업 목록 (Task List)
-- [x] 1. README.md에 Word 오류 해결 및 동적 docx 다운로드 개선 요청 사항 및 작업 목록 작성
-- [x] 2. `script.js`에서 Word 파일 열기 오류를 방지할 수 있도록 올바른 MIME 타입과 깨끗한 HTML/XML 구조를 가진 Word Blob 생성 로직 개선
-- [x] 3. 다운로드 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
-- [x] 4. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기
-
-## 완료일: 2026-12-23 (파트 4: 관리자 이력서 수정 내용 반영 동적 docx 생성 및 다운로드 구현)
-### 요청 사항 (User Request)
-- 관리자가 이력서 페이지의 내용을 수정하면, 해당 내용에 맞게 동적으로 `.docx` 파일이 생성되어 Word 오류 없이 완벽하게 다운로드되도록 구현
-
-### 작업 목록 (Task List)
-- [x] 1. README.md에 동적 docx 생성 및 다운로드(웹 페이지 내용 연동) 요청 사항 및 작업 목록 작성
-- [x] 2. `script.js`에 현재 이력서 페이지의 최신 내용을 실시간으로 반영하여 Word(`.docx`) 문서 Blob(HTML 기반 Word 호환 포맷)으로 동적 생성 및 다운로드하는 로직 구현
-- [x] 3. 다운로드 버튼 클릭 시 최신 이력서 내용이 반영된 파일이 `이력서_김재용_20240711.docx` 이름으로 정상 다운로드 및 Word 호환성 검증
-- [x] 4. 테스트 및 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
-- [x] 5. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기
-
-## 완료일: 2026-12-23 (파트 3: docx 다운로드 파일 오류 수정 및 재생성)
-### 요청 사항 (User Request)
-- docx 다운로드 시 Microsoft Word에서 "파일을 열 때 Word에 오류가 발생했습니다" 오류가 발생함 (정상적인 Word 문서로 재생성)
-
-### 작업 목록 (Task List)
-- [x] 1. README.md에 docx 다운로드 오류 수정 요청 사항 및 작업 목록 작성
-- [x] 2. `python-docx` 패키지를 설치하고, 김재용 님의 이력서 내용 기반의 깨끗한 `.docx` 파일 생성 및 교체
-- [x] 3. 기능 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
-- [x] 4. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기
-
-## 완료일: 2026-12-23 (파트 2: 김재용 이력서 반영 및 다운로드 모달 구현)
-### 요청 사항 (User Request)
-1. 이력서 페이지 footer 위에 "기본 이력서 다운로드" 버튼 추가
-2. 클릭 시 Word(`.docx`) 또는 PDF(`.pdf`) 다운로드 선택 팝업창(모달) 표시 및 클릭 시 다운로드 기능 구현
-3. 제공된 `이력서_김재용_20240711.docx`의 실제 내용(인적사항, 병역, 학력, 경력, 자격증, OA 및 보유기술, 자기소개서, 현대백화점 차세대카드 프로젝트 등)을 이력서 페이지에 완벽히 반영
-
-### 작업 목록 (Task List)
-- [x] 1. README.md에 이력서 다운로드 버튼 및 팝업 기능, 김재용 님의 이력서 내용 반영 요청 사항 작성
-- [x] 2. `index.html` 내 퍼블릭 카드(이력서) 내용을 `이력서_김재용_20240711.docx` 내용 기반으로 정밀 수정
-- [x] 3. 이력서 페이지 footer 위에 "기본 이력서 다운로드" 버튼 추가 및 Word/PDF 선택 모달(팝업) UI 구현
-- [x] 4. 모달에서 Word 및 PDF 다운로드 동작 로직 구현 (`script.js`)
-- [x] 5. 기능 테스트 및 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
-- [x] 6. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기
-
-## 완료일: 2026-12-23 (파트 1)
-### 요청 사항 (User Request)
-- 대외(퍼블릭) 페이지를 한국 기본 이력서 형식으로 변경
-
-### 작업 목록 (Task List)
-- [x] 1. README.md에 이력서 변경 요청 사항 및 작업 목록 작성
-- [x] 2. `index.html` 내 퍼블릭 카드(Public Card)의 컨텐츠를 한국 기본 이력서 형식(인적사항, 경력 요약, 주요 프로젝트, 기술 스택, 학력/자격증)으로 수정
-- [x] 3. `style.css`에서 이력서 레이아웃 및 스타일 세부 조정
-- [x] 4. 기능 및 화면 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
-- [x] 5. `README.md` 작업 완료 상태 업데이트 및 최종 커밋 및 푸시
+- [x] 1. `supabase_schema.sql`에 정규화된 5개 테이블 스키마 작성
+- [x] 2. 모든 테이블에 `created_at`, `updated_at` 및 `update_updated_at_column()` 트리거 적용
