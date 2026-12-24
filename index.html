@@ -13,53 +13,12 @@
 <body>
     <div class="portal-container" id="portalContainer">
         
-        <!-- ================= PUBLIC CARD (대외 - 김재용 이력서 링크 카드) ================= -->
-        <div class="card card-public" id="publicCard" onclick="location.href='resume.html';" style="cursor: pointer;">
-            <div class="card-bg"></div>
-            <div class="card-content">
-                <header class="card-header">
-                    <div class="brand">
-                        <div class="logo-icon public-logo"><i data-lucide="user"></i></div>
-                        <span>김재용 &bull; RPA Designer & Backend Engineer</span>
-                    </div>
-                    <div class="header-right">
-                        <span class="badge public-badge"><i data-lucide="shield-check"></i> STANDARD RESUME</span>
-                    </div>
-                </header>
-
-                <div class="hero-body">
-                    <div class="tagline">RPA Designer &bull; Backend Engineer</div>
-                    <h1>반복 업무 자동화와 효율성을 극대화하는<br>엔지니어 김재용입니다.</h1>
-                    <p class="description">
-                        EAI 시스템 연계 및 RPA 자동화 개발 경험을 바탕으로 시스템 간 데이터 통합과 업무 프로세스 효율화를 수행합니다. (클릭하여 Supabase 연동 이력서 전체 보기)
-                    </p>
-
-                    <div class="feature-grid">
-                        <div class="feature-card">
-                            <h3><i data-lucide="user-check"></i> 인적사항</h3>
-                            <p><strong>생년월일:</strong> 1994.02.17 (30세)<br><strong>연락처:</strong> 010-4662-6492<br><strong>이메일:</strong> jae-yong@naver.com</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3><i data-lucide="graduation-cap"></i> 학력 및 병역</h3>
-                            <p><strong>학력:</strong> 목원대학교 컴퓨터공학부 졸업<br><strong>병역:</strong> 군필 (운전병 복무)</p>
-                        </div>
-                        <div class="feature-card">
-                            <h3><i data-lucide="code"></i> 보유 기술 (Tech Stack)</h3>
-                            <p><strong>Back-End:</strong> TIBCO BW, Java, Spring<br><strong>Front-End:</strong> JavaScript</p>
-                        </div>
-                    </div>
-                </div>
-
-                <footer class="card-footer">
-                    <p>&copy; 2026 Kim Jaeyong. All rights reserved.</p>
-                    <div class="social-links">
-                        <a href="mailto:jae-yong@naver.com" onclick="event.stopPropagation();"><i data-lucide="mail"></i></a>
-                    </div>
-                </footer>
-            </div>
-            <!-- Indicator for Private side when collapsed -->
+        <!-- ================= PUBLIC CARD (대외 - resume.html 임베디드 뷰) ================= -->
+        <div class="card card-public" id="publicCard" style="overflow: hidden; padding: 0;">
+            <iframe src="resume.html" style="width: 100%; height: 100%; border: none; background: transparent;" title="김재용 이력서"></iframe>
+            <!-- Edge Indicator -->
             <div class="edge-indicator right-edge" id="publicEdgeIndicator">
-                <span class="vertical-text">CLICK TO VIEW RESUME</span>
+                <span class="vertical-text">INTERNAL / PRIVATE</span>
                 <i data-lucide="chevron-left"></i>
             </div>
         </div>
@@ -119,7 +78,7 @@
                     <div class="security-level">SEC-LEVEL-A</div>
                 </footer>
             </div>
-            <!-- Indicator for Public side when hovered/active -->
+            <!-- Edge Indicator for Public side when hovered/active -->
             <div class="edge-indicator left-edge" id="privateEdgeIndicator">
                 <i data-lucide="chevron-right"></i>
                 <span class="vertical-text">PUBLIC PORTAL</span>
