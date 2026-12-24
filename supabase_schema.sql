@@ -1,4 +1,5 @@
--- Supabase Normalized Schema for Resume Data
+-- Supabase Normalized Schema for Resume Data (with created_at and updated_at)
+
 -- 1. 기본 이력서 정보 (Resume Header / Profile)
 create table if not exists resumes (
     id serial primary key,
@@ -10,7 +11,8 @@ create table if not exists resumes (
     phone varchar(50),
     email varchar(100),
     address varchar(255),
-    updated_at timestamp default now()
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
 -- 2. 학력 및 병역 사항 (Education & Military)
@@ -19,7 +21,9 @@ create table if not exists resume_educations (
     resume_id int references resumes(id) on delete cascade,
     category varchar(100), -- '학력' 또는 '병역' 등
     content text not null,
-    display_order int default 0
+    display_order int default 0,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
 -- 3. 보유 기술 (Tech Stack - 카테고리별 추가/삭제 용이)
@@ -28,7 +32,9 @@ create table if not exists resume_tech_stacks (
     resume_id int references resumes(id) on delete cascade,
     category_name varchar(100) not null, -- 예: 'Back-End', 'Front-End', '형상관리'
     tech_items text not null, -- 예: 'TIBCO BW, Java, JSP, Spring'
-    display_order int default 0
+    display_order int default 0,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
 -- 4. 주요 수행 프로젝트 (Projects - 개별 추가/삭제 및 상세 관리)
@@ -39,7 +45,9 @@ create table if not exists resume_projects (
     period varchar(100),
     members varchar(50),
     tasks text[], -- 담당 업무 배열
-    display_order int default 0
+    display_order int default 0,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
 -- 5. 자기소개서 요약 (Cover Letter)
@@ -48,8 +56,38 @@ create table if not exists resume_cover_letters (
     resume_id int references resumes(id) on delete cascade,
     section_title varchar(100) not null, -- 예: '지원동기', '직무역량', '성격 장단점'
     content text not null,
-    display_order int default 0
+    display_order int default 0,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+    updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
+
+
+-- ==========================================
+-- 자동 수정일(updated_at) 갱신 함수 및 트리거 설정
+-- ==========================================
+create or replace function update_updated_at_column()
+returns trigger as $$
+begin
+    new.updated_at = timezone('utc'::text, now());
+    return new;
+end;
+$$ language plpgsql;
+
+-- 각 테이블별 트리거 적용
+drop trigger if exists update_resumes_modtime on resumes;
+create trigger update_resumes_modtime before update on resumes for each row execute function update_updated_at_column();
+
+drop trigger if exists update_resume_educations_modtime on resume_educations;
+create trigger update_resume_educations_modtime before update on resume_educations for each row execute function update_updated_at_column();
+
+drop trigger if exists update_resume_tech_stacks_modtime on resume_tech_stacks;
+create trigger update_resume_tech_stacks_modtime before update on resume_tech_stacks for each row execute function update_updated_at_column();
+
+drop trigger if exists update_resume_projects_modtime on resume_projects;
+create trigger update_resume_projects_modtime before update on resume_projects for each row execute function update_updated_at_column();
+
+drop trigger if exists update_resume_cover_letters_modtime on resume_cover_letters;
+create trigger update_resume_cover_letters_modtime before update on resume_cover_letters for each row execute function update_updated_at_column();
 
 
 -- ==========================================
