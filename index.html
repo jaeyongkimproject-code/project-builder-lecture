@@ -15,19 +15,15 @@
     <div class="portal-container" id="portalContainer">
         
         <!-- ================= PUBLIC CARD (대외 - 김재용 이력서) ================= -->
-        <div class="card card-public" id="publicCard">
+        <a href="resume.html" class="card card-public" id="publicCard" style="text-decoration: none; color: inherit;">
             <div class="card-bg"></div>
             <div class="card-content">
                 <header class="card-header">
                     <div class="brand">
-                        <button class="back-split-btn" title="포털 선택으로 돌아가기"><i data-lucide="arrow-left"></i> <span>포털 선택</span></button>
                         <div class="logo-icon public-logo"><i data-lucide="user"></i></div>
                         <span>김재용 &bull; RPA Designer & Backend Engineer</span>
                     </div>
                     <div class="header-right">
-                        <button class="theme-toggle-btn" id="themeToggleBtn" title="다크모드 토글">
-                            <i data-lucide="moon" id="themeIcon"></i>
-                        </button>
                         <span class="badge public-badge"><i data-lucide="shield-check"></i> STANDARD RESUME</span>
                     </div>
                 </header>
@@ -36,7 +32,7 @@
                     <div class="tagline">RPA Designer &bull; Backend Engineer</div>
                     <h1>반복 업무 자동화와 효율성을 극대화하는<br>엔지니어 김재용입니다.</h1>
                     <p class="description">
-                        EAI 시스템 연계 및 RPA 자동화 개발 경험을 바탕으로 시스템 간 데이터 통합과 업무 프로세스 효율화를 수행합니다. 끊임없는 학습과 책임감으로 문제를 해결합니다.
+                        EAI 시스템 연계 및 RPA 자동화 개발 경험을 바탕으로 시스템 간 데이터 통합과 업무 프로세스 효율화를 수행합니다. Supabase DB와 연동되어 실시간으로 이력서 정보가 관리됩니다.
                     </p>
 
                     <div class="feature-grid">
@@ -74,14 +70,6 @@
                     </div>
                 </div>
 
-                <!-- 이력서 다운로드 버튼 (Footer 위) -->
-                <div class="resume-download-bar" style="margin: 1.5rem 0 1rem 0; text-align: center;">
-                    <button class="btn btn-primary resume-modal-trigger" id="resumeDownloadTrigger" style="width: 100%; max-width: 400px; margin: 0 auto; justify-content: center;">
-                        <i data-lucide="download"></i>
-                        <span>기본 이력서 다운로드</span>
-                    </button>
-                </div>
-
                 <footer class="card-footer">
                     <p>&copy; 2026 Kim Jaeyong. All rights reserved.</p>
                     <div class="social-links">
@@ -92,7 +80,7 @@
             </div>
             <!-- Indicator for Private side when collapsed -->
             <div class="edge-indicator right-edge" id="publicEdgeIndicator">
-                <span class="vertical-text">INTERNAL / PRIVATE</span>
+                <span class="vertical-text">CLICK TO VIEW RESUME</span>
                 <i data-lucide="chevron-left"></i>
             </div>
         </div>
