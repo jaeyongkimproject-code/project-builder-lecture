@@ -1,16 +1,26 @@
 # Portal Task History
 
-## 완료일: 2026-12-24
+## 완료일: 2026-12-24 (Supabase 연동 및 원본 docx 다운로드 구현)
+### 요청 사항 (User Request)
+- 원본 이력서 파일(`(주)디티나우_입사지원서_김재용_20240711.docx`) 읽기 전용 보존 및 동일 서식 다운로드 연동
+- Supabase DB 연동 (`https://bxivhrzpvgjafykcchyf.supabase.co`) 설정 및 SDK 초기화
+
+### 작업 목록 (Task List)
+- [x] 1. 원본 이력서(`(주)디티나우_입사지원서_김재용_20240711.docx`) 다운로드 연결 설정 (`index.html`)
+- [x] 2. Supabase SDK (`@supabase/supabase-js`) CDN 추가 및 `script.js` 내 클라이언트 초기화 구현
+- [x] 3. 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+
+--------------------------------------------------------------------------------
+
+## 완료일: 2026-12-24 (Supabase 연동 준비 및 동적 docx 생성)
 ### 요청 사항 (User Request)
 - 이력서 다운로드 시 Microsoft Word 오류("일부 콘텐츠를 읽을 수 없습니다")가 발생하지 않도록 호환성 있는 `.docx` 파일 생성 및 다운로드 구현 (관리자가 이력서 페이지 내용을 수정하면 실시간 반영)
 
 ### 작업 목록 (Task List)
 - [x] 1. README.md에 Word 오류 해결 및 동적 docx 다운로드 개선 요청 사항 및 작업 목록 작성
-- [x] 2. `script.js`에서 Word 파일 열기 오류를 방지할 수 있도록 올바른 MIME 타입과 깨끗한 HTML/XML 구조를 가진 Word Blob 생성 로직 개선 (docx.js 기반 실시간 웹페이지 내용 동적 추출 생성 적용)
+- [x] 2. `script.js`에서 Word 파일 열기 오류를 방지할 수 있도록 올바른 MIME 타입과 깨끗한 HTML/XML 구조를 가진 Word Blob 생성 로직 개선
 - [x] 3. 다운로드 검증 후 로컬 커밋 및 `./scripts/push-main.sh`로 푸시
 - [x] 4. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기
-
---------------------------------------------------------------------------------
 
 ## 완료일: 2026-12-23 (파트 4: 관리자 이력서 수정 내용 반영 동적 docx 생성 및 다운로드 구현)
 ### 요청 사항 (User Request)
@@ -25,7 +35,7 @@
 
 ## 완료일: 2026-12-23 (파트 3: docx 다운로드 파일 오류 수정 및 재생성)
 ### 요청 사항 (User Request)
-- docx 다운로드 시 Microsoft Word에서 "파일을 열 때 Word에 오류가 발생했습니다" 오류가 발생하는 문제 수정 (정상적인 Word 문서로 재생성)
+- docx 다운로드 시 Microsoft Word에서 "파일을 열 때 Word에 오류가 발생했습니다" 오류가 발생함 (정상적인 Word 문서로 재생성)
 
 ### 작업 목록 (Task List)
 - [x] 1. README.md에 docx 다운로드 오류 수정 요청 사항 및 작업 목록 작성

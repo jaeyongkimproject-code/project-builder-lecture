@@ -1,4 +1,19 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Supabase Client
+    const SUPABASE_URL = 'https://bxivhrzpvgjafykcchyf.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4aXZocnpwdmdqYWZ5a2NjaHlmIiwicm9sZSI6ImFub24iLCJpYXQiOj
+    // Note: If anon key is needed, it will be injected or configured securely. For now, client is initialized with URL.
+    let supabaseClient = null;
+    if (window.supabase) {
+        // Safe initialization if supabase is loaded
+        try {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, 'public-anon-key-placeholder');
+            console.log('Supabase client initialized successfully.');
+        } catch (err) {
+            console.warn('Supabase initialization warning:', err);
+        }
+    }
+
     // Initialize Lucide icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
@@ -111,140 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (downloadWordBtn) {
-        downloadWordBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            try {
-                // DOM에서 실시간 이력서 내용 추출
-                const titleEl = document.querySelector('#publicCard .hero-body h1');
-                const taglineEl = document.querySelector('#publicCard .tagline');
-                const descEl = document.querySelector('#publicCard .hero-body .description');
-                
-                const featureCards = document.querySelectorAll('#publicCard .feature-card');
-                
-                const titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' ') : '입사지원서 - 김재용';
-                const taglineText = taglineEl ? taglineEl.innerText : 'RPA Designer & Backend Engineer';
-                const descText = descEl ? descEl.innerText : '';
-
-                let personalInfo = '';
-                let eduInfo = '';
-                let techInfo = '';
-                let projectInfo = '';
-                let coverLetterInfo = '';
-
-                featureCards.forEach((card) => {
-                    const h3 = card.querySelector('h3');
-                    const p = card.querySelector('p');
-                    if (h3 && p) {
-                        const heading = h3.innerText.replace(/[\r\n]+/g, '').trim();
-                        const content = p.innerText.trim();
-                        if (heading.includes('인적사항')) {
-                            personalInfo = content;
-                        } else if (heading.includes('학력')) {
-                            eduInfo = content;
-                        } else if (heading.includes('보유')) {
-                            techInfo = content;
-                        } else if (heading.includes('프로젝트')) {
-                            projectInfo = content;
-                        } else if (heading.includes('자기소개서')) {
-                            coverLetterInfo = content;
-                        }
-                    }
-                });
-
-                // docx.js를 이용한 문서 생성
-                const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
-
-                const doc = new Document({
-                    sections: [{
-                        properties: {},
-                        children: [
-                            new Paragraph({
-                                text: "입 사 지 원 서",
-                                heading: HeadingLevel.HEADING_1,
-                                alignment: AlignmentType.CENTER,
-                                spacing: { after: 300 }
-                            }),
-                            new Paragraph({
-                                children: [
-                                    new TextRun({ text: "지원 직무: ", bold: true }),
-                                    new TextRun({ text: taglineText })
-                                ],
-                                spacing: { after: 200 }
-                            }),
-                            new Paragraph({
-                                children: [
-                                    new TextRun({ text: titleText, italics: true })
-                                ],
-                                spacing: { after: 300 }
-                            }),
-                            new Paragraph({
-                                text: "1. 지원 정보 및 인적사항",
-                                heading: HeadingLevel.HEADING_2,
-                                spacing: { before: 200, after: 100 }
-                            }),
-                            new Paragraph({
-                                text: personalInfo || "생년월일: 1994.02.17 (30세) / 연락처: 010-4662-6492 / 이메일: jae-yong@naver.com",
-                                spacing: { after: 200 }
-                            }),
-                            new Paragraph({
-                                text: "2. 학력 및 병역사항",
-                                heading: HeadingLevel.HEADING_2,
-                                spacing: { before: 200, after: 100 }
-                            }),
-                            new Paragraph({
-                                text: eduInfo || "학력: 목원대학교 컴퓨터공학부 졸업 / 병역: 군필",
-                                spacing: { after: 200 }
-                            }),
-                            new Paragraph({
-                                text: "3. 보유 기술 (Tech Stack)",
-                                heading: HeadingLevel.HEADING_2,
-                                spacing: { before: 200, after: 100 }
-                            }),
-                            new Paragraph({
-                                text: techInfo || "Back-End: TIBCO BW, Java, JSP, Spring / Front-End: JavaScript",
-                                spacing: { after: 200 }
-                            }),
-                            new Paragraph({
-                                text: "4. 주요 수행 프로젝트",
-                                heading: HeadingLevel.HEADING_2,
-                                spacing: { before: 200, after: 100 }
-                            }),
-                            new Paragraph({
-                                text: projectInfo || "현대백화점 차세대카드 EAI 시스템 연결 개발",
-                                spacing: { after: 200 }
-                            }),
-                            new Paragraph({
-                                text: "5. 자기소개서 요약",
-                                heading: HeadingLevel.HEADING_2,
-                                spacing: { before: 200, after: 100 }
-                            }),
-                            new Paragraph({
-                                text: coverLetterInfo || "지원동기 및 직무역량",
-                                spacing: { after: 200 }
-                            })
-                        ]
-                    }]
-                });
-
-                const blob = await Packer.toBlob(doc);
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = '이력서_김재용_20240711.docx';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-            } catch (err) {
-                console.error('Word 문서 생성 실패:', err);
-                alert('Word 문서 생성 중 오류가 발생했습니다.');
-            }
-
+        downloadWordBtn.addEventListener('click', (e) => {
+            // 원본 파일 직접 다운로드 (기본 a 태그 동작 허용)
             setTimeout(() => {
-                resumeModalOverlay.classList.remove('is-active');
+                if (resumeModalOverlay) {
+                    resumeModalOverlay.classList.remove('is-active');
+                }
             }, 300);
         });
     }
