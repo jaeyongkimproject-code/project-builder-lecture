@@ -1,26 +1,93 @@
--- Supabase SQL Schema for Resume Data
+-- Supabase Normalized Schema for Resume Data
+-- 1. 기본 이력서 정보 (Resume Header / Profile)
 create table if not exists resumes (
     id serial primary key,
     title varchar(255) not null,
     tagline varchar(255),
     description text,
-    personal_info jsonb,
-    edu_info jsonb,
-    tech_stack jsonb,
-    projects jsonb,
-    cover_letter jsonb,
+    name varchar(100) not null,
+    birth varchar(50),
+    phone varchar(50),
+    email varchar(100),
+    address varchar(255),
     updated_at timestamp default now()
 );
 
--- Insert initial sample data corresponding to Kim Jaeyong's resume
-insert into resumes (title, tagline, description, personal_info, edu_info, tech_stack, projects, cover_letter)
+-- 2. 학력 및 병역 사항 (Education & Military)
+create table if not exists resume_educations (
+    id serial primary key,
+    resume_id int references resumes(id) on delete cascade,
+    category varchar(100), -- '학력' 또는 '병역' 등
+    content text not null,
+    display_order int default 0
+);
+
+-- 3. 보유 기술 (Tech Stack - 카테고리별 추가/삭제 용이)
+create table if not exists resume_tech_stacks (
+    id serial primary key,
+    resume_id int references resumes(id) on delete cascade,
+    category_name varchar(100) not null, -- 예: 'Back-End', 'Front-End', '형상관리'
+    tech_items text not null, -- 예: 'TIBCO BW, Java, JSP, Spring'
+    display_order int default 0
+);
+
+-- 4. 주요 수행 프로젝트 (Projects - 개별 추가/삭제 및 상세 관리)
+create table if not exists resume_projects (
+    id serial primary key,
+    resume_id int references resumes(id) on delete cascade,
+    project_name varchar(255) not null,
+    period varchar(100),
+    members varchar(50),
+    tasks text[], -- 담당 업무 배열
+    display_order int default 0
+);
+
+-- 5. 자기소개서 요약 (Cover Letter)
+create table if not exists resume_cover_letters (
+    id serial primary key,
+    resume_id int references resumes(id) on delete cascade,
+    section_title varchar(100) not null, -- 예: '지원동기', '직무역량', '성격 장단점'
+    content text not null,
+    display_order int default 0
+);
+
+
+-- ==========================================
+-- 샘플 데이터 삽입 (Sample Data Injection)
+-- ==========================================
+
+-- 1. 기본 프로필 삽입
+insert into resumes (id, title, tagline, description, name, birth, phone, email, address)
 values (
+    1,
     '반복 업무 자동화와 효율성을 극대화하는 엔지니어 김재용입니다.',
     'RPA Designer & Backend Engineer',
     'EAI 시스템 연계 및 RPA 자동화 개발 경험을 바탕으로 시스템 간 데이터 통합과 업무 프로세스 효율화를 수행합니다.',
-    '{"name": "김재용", "birth": "1994.02.17", "phone": "010-4662-6492", "email": "jae-yong@naver.com", "address": "경기도 부천시"}',
-    '{"school": "목원대학교 컴퓨터공학부 졸업 (학점 3.93/4.5)", "military": "군필 (운전병 복무, 2014.01~2015.10)"}',
-    '{"backend": "TIBCO BW, Java, JSP, Spring, 리눅스 Shell", "frontend": "JavaScript, DOM/CSS", "scm": "Git"}',
-    '[{"name": "현대백화점 차세대카드 EAI 시스템 연결 개발", "period": "2022.12 ~ 2023.12", "members": "5명", "tasks": ["대내/대외/MCI 이기종 시스템 데이터 및 서비스 연계 개발", "EIMS 등록/배포 인터페이스 개발", "SSL 인증서 발급 및 리눅스 배포 Shell 작성"]}]',
-    '{"motivation": "RPA를 통한 반복 업무 자동화 및 생산성 극대화 도구 학습", "competency": "EAI 프로젝트를 통한 타 시스템 간 통합 및 자동화 성공 경험", "personality": "높은 책임감으로 TIBCO 솔루션을 번역기로 극복하여 데드라인 엄수"}'
-) on conflict do nothing;
+    '김재용',
+    '1994.02.17 (30세)',
+    '010-4662-6492',
+    'jae-yong@naver.com',
+    '경기도 부천시'
+) on conflict (id) do update set title = excluded.title;
+
+-- 2. 학력 및 병역 삽입
+insert into resume_educations (resume_id, category, content, display_order) values
+(1, '학력사항', '목원대학교 컴퓨터공학부 졸업 (학점 3.93/4.5)', 1),
+(1, '병역사항', '군필 (운전병 복무, 2014.01 ~ 2015.10)', 2);
+
+-- 3. 기술 스택 삽입
+insert into resume_tech_stacks (resume_id, category_name, tech_items, display_order) values
+(1, 'Back-End', 'TIBCO BW, Java, JSP, Spring, 리눅스 Shell', 1),
+(1, 'Front-End', 'JavaScript, DOM/CSS', 2),
+(1, '형상관리', 'Git', 3);
+
+-- 4. 프로젝트 삽입
+insert into resume_projects (resume_id, project_name, period, members, tasks, display_order) values
+(1, '현대백화점 차세대카드 EAI 시스템 연결 개발', '2022.12 ~ 2023.12', '5명', 
+ ARRAY['대내/대외/MCI 이기종 시스템 데이터 및 서비스 연계 개발', 'EIMS 등록/배포 인터페이스 개발', 'SSL 인증서 발급 및 리눅스 배포 Shell 작성'], 1);
+
+-- 5. 자기소개서 삽입
+insert into resume_cover_letters (resume_id, section_title, content, display_order) values
+(1, '지원동기', 'RPA를 통한 반복 업무 자동화 및 생산성 극대화 도구 학습 및 도전', 1),
+(1, '직무역량', 'EAI 프로젝트를 통한 타 시스템 간 통합 및 자동화 성공 경험', 2),
+(1, '성격 장단점', '높은 책임감으로 TIBCO 솔루션을 번역기로 극복하여 데드라인 엄수', 3);
