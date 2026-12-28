@@ -179,6 +179,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.stopPropagation();
 
             try {
+                if (!window.docx) {
+                    throw new Error('docx library is not loaded in window scope.');
+                }
                 const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
 
                 const doc = new Document({
