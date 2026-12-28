@@ -85,10 +85,10 @@ body, html {
 /* ================= PRIVATE CARD ================= */
 .card-private {
     flex: 32;
-    background: var(--priv-bg);
-    color: var(--priv-text-main);
+    background: var(--pub-bg);
+    color: var(--pub-text-main);
     z-index: 1;
-    border-left: 1px solid var(--priv-border);
+    border-left: 1px solid var(--pub-border);
 }
 
 .card-private .card-bg {
@@ -479,8 +479,9 @@ body, html {
     color: var(--priv-primary);
 }
 
-/* Dark Mode Overrides for Public Card */
-.card-public.dark-mode {
+/* Dark Mode Overrides for Public & Private Cards */
+.card-public.dark-mode,
+.card-private.dark-mode {
     background: #0f172a;
     color: #f8fafc;
     --pub-bg: #0f172a;
@@ -488,20 +489,28 @@ body, html {
     --pub-border: #334155;
     --pub-text-main: #f8fafc;
     --pub-text-muted: #94a3b8;
+    --priv-bg: #0f172a;
+    --priv-surface: #1e293b;
+    --priv-border: #334155;
+    --priv-text-main: #f8fafc;
+    --priv-text-muted: #94a3b8;
 }
 
-.card-public.dark-mode .feature-card {
+.card-public.dark-mode .feature-card,
+.card-private.dark-mode .metric-card {
     background: rgba(30, 41, 59, 0.7);
-    border-color: #1e293b;
+    border-color: #334155;
 }
 
-.card-public.dark-mode .btn-secondary {
+.card-public.dark-mode .btn-secondary,
+.card-private.dark-mode .btn-private-outline {
     background: rgba(255, 255, 255, 0.08);
     color: #f8fafc;
     border-color: rgba(255, 255, 255, 0.15);
 }
 
-.card-public.dark-mode .btn-secondary:hover {
+.card-public.dark-mode .btn-secondary:hover,
+.card-private.dark-mode .btn-private-outline:hover {
     background: rgba(255, 255, 255, 0.15);
 }
 

@@ -120,6 +120,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         themeToggleBtn.addEventListener('click', () => {
             publicCard.classList.toggle('dark-mode');
             const isDark = publicCard.classList.contains('dark-mode');
+
+            // Sync with parent privateCard if in iframe
+            try {
+                const parentPrivateCard = window.parent.document.getElementById('privateCard');
+                if (parentPrivateCard) {
+                    if (isDark) {
+                        parentPrivateCard.classList.add('dark-mode');
+                    } else {
+                        parentPrivateCard.classList.remove('dark-mode');
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not sync with parent privateCard:', e);
+            }
+
             if (isDark) {
                 themeIcon.setAttribute('data-lucide', 'sun');
             } else {

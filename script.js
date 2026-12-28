@@ -80,12 +80,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Theme toggle for Public Card
+    // Theme toggle for Public & Private Cards
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
+    const privateCard = document.getElementById('privateCard');
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
             publicCard.classList.toggle('dark-mode');
+            if (privateCard) {
+                privateCard.classList.toggle('dark-mode');
+            }
             const isDark = publicCard.classList.contains('dark-mode');
             if (isDark) {
                 themeIcon.setAttribute('data-lucide', 'sun');
