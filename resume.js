@@ -114,16 +114,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Theme Toggle Logic
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
-    const portalContainer = document.getElementById('portalContainer');
+    const publicCard = document.getElementById('publicCard');
 
-    if (themeToggleBtn) {
+    if (themeToggleBtn && publicCard) {
         themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            if (themeIcon) {
-                themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-                lucide.createIcons();
+            publicCard.classList.toggle('dark-mode');
+            const isDark = publicCard.classList.contains('dark-mode');
+            if (isDark) {
+                themeIcon.setAttribute('data-lucide', 'sun');
+            } else {
+                themeIcon.setAttribute('data-lucide', 'moon');
             }
+            lucide.createIcons();
         });
     }
 

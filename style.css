@@ -483,7 +483,9 @@ body, html {
 .card-public.dark-mode {
     background: #0f172a;
     color: #f8fafc;
-    --pub-border: #1e293b;
+    --pub-bg: #0f172a;
+    --pub-surface: #1e293b;
+    --pub-border: #334155;
     --pub-text-main: #f8fafc;
     --pub-text-muted: #94a3b8;
 }
