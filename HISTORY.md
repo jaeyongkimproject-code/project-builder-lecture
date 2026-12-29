@@ -1,5 +1,16 @@
 # Portal Task History
 
+## 완료일: 2026-12-28 (Word 문서 다운로드 오류 해결 완료)
+### 요청 사항 (User Request)
+- `error_screenshot`에 있는 Word 문서 다운로드 오류("Word 문서 생성 중 오류가 발생했습니다.") 해결: `resume.html`에 `docx` 라이브러리 CDN(스크립트) 추가 및 브라우저 환경에서 `.docx` 파일 생성/다운로드 로직 정상 작동 보장
+
+### 작업 목록 (Task List)
+- [x] 1. `README.md`에 Word 다운로드 오류 해결 요청 사항 및 작업 목록 작성
+- [x] 2. `resume.html`에 `docx` 생성 라이브러리 CDN 스크립트 추가
+- [x] 3. `resume.js`의 Word 다운로드 로직(`window.docx`) 검증 및 오류 처리 보완
+- [x] 4. Word 문서 다운로드 기능 테스트 후 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+- [x] 5. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기 완료
+
 ## 완료일: 2026-12-28 (대외/대내 카드 백그라운드 통일 및 동시 다크모드 적용 완료)
 ### 요청 사항 (User Request)
 - 대외(Public) 카드와 대내(Private) 카드가 동일한 백그라운드 테마를 갖도록 통일하고, 다크모드 버튼 클릭 시 두 카드 모두 동시에 다크모드/라이트모드로 변경되도록 적용
