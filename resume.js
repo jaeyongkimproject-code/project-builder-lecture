@@ -174,30 +174,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (downloadWordBtn) {
-        downloadWordBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            try {
-                // 원본 Word 파일((주)디티나우_입사지원서_김재용_20240711.docx)을 직접 페치하여 다운로드 (표, 사진, 서식 완벽 유지)
-                const response = await fetch('(주)디티나우_입사지원서_김재용_20240711.docx');
-                if (!response.ok) {
-                    throw new Error('원본 Word 파일을 불러오지 못했습니다.');
-                }
-                const blob = await response.blob();
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = '(주)디티나우_입사지원서_김재용_20240711.docx';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            } catch (err) {
-                console.error('Word 문서 다운로드 실패:', err);
-                alert('Word 문서 다운로드 중 오류가 발생했습니다.');
-            }
-
+        downloadWordBtn.addEventListener('click', (e) => {
+            // 브라우저 기본 <a> 태그 다운로드 동작 수행 (fetch 오류 방지)
             setTimeout(() => {
                 if (resumeModalOverlay) {
                     resumeModalOverlay.classList.remove('is-active');
