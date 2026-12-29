@@ -174,8 +174,96 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (downloadWordBtn) {
-        downloadWordBtn.addEventListener('click', (e) => {
-            // 브라우저 기본 <a> 태그 다운로드 동작 수행 (fetch 오류 방지)
+        downloadWordBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            try {
+                if (!window.docx) {
+                    throw new Error('docx library is not loaded in window scope.');
+                }
+                const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType } = window.docx;
+
+                const doc = new Document({
+                    sections: [{
+                        properties: {},
+                        children: [
+                            new Paragraph({
+                                text: "입 사 지 원 서",
+                                heading: HeadingLevel.HEADING_1,
+                                alignment: AlignmentType.CENTER,
+                                spacing: { after: 300 }
+                            }),
+                            new Paragraph({
+                                children: [
+                                    new TextRun({ text: "지원 직무: ", bold: true }),
+                                    new TextRun({ text: "RPA Designer & Backend Engineer" })
+                                ],
+                                spacing: { after: 200 }
+                            }),
+                            new Paragraph({
+                                text: "1. 인적사항",
+                                heading: HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            new Paragraph({
+                                text: "이름: 김재용 / 영문: Kim Jaeyong\n생년월일: 1994.02.17 (30세) / 연락처: 010-4662-6492\n이메일: jae-yong@naver.com / 주소: 경기도 부천시 석천로 216",
+                                spacing: { after: 200 }
+                            }),
+                            new Paragraph({
+                                text: "2. 학력 및 병역사항",
+                                heading: HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            new Paragraph({
+                                text: "학력: 목원대학교 컴퓨터공학부 졸업 (학점 3.93/4.5)\n병역: 군필 (운전병 복무, 2014.01 ~ 2015.10)",
+                                spacing: { after: 200 }
+                            }),
+                            new Paragraph({
+                                text: "3. 보유 기술 (Tech Stack)",
+                                heading: HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            new Paragraph({
+                                text: "Back-End: TIBCO BW, Java, JSP, Spring, 리눅스 Shell\nFront-End: JavaScript, DOM/CSS\n형상관리: Git",
+                                spacing: { after: 200 }
+                            }),
+                            new Paragraph({
+                                text: "4. 주요 수행 프로젝트",
+                                heading: HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            new Paragraph({
+                                text: "프로젝트명: 현대백화점 차세대카드 EAI 시스템 연결 개발 (2022.12 ~ 2023.12, 5명)\n- 대내/대외/MCI 이기종 시스템 데이터 및 서비스 연계 개발\n- EIMS 등록/배포 인터페이스 개발 (거래유형별 연동, 데이터 변환 Fixed -> Json)\n- SSL 인증서 발급 및 리눅스 배포 Shell 작성, Git 형상관리",
+                                spacing: { after: 200 }
+                            }),
+                            new Paragraph({
+                                text: "5. 자기소개서 요약",
+                                heading: HeadingLevel.HEADING_2,
+                                spacing: { before: 200, after: 100 }
+                            }),
+                            new Paragraph({
+                                text: "지원동기: RPA를 통한 반복 업무 자동화 및 생산성 극대화 도구 학습 및 도전\n직무역량: EAI 프로젝트를 통한 타 시스템 간 통합 및 자동화 성공 경험\n성격 장단점: 높은 책임감으로 TIBCO 솔루션을 번역기로 극복하여 데드라인 엄수",
+                                spacing: { after: 200 }
+                            })
+                        ]
+                    }]
+                });
+
+                const blob = await Packer.toBlob(doc);
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '(주)디티나우_입사지원서_김재용_20240711.docx';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                console.error('Word 문서 생성 실패:', err);
+                alert('Word 문서 생성 중 오류가 발생했습니다.');
+            }
+
             setTimeout(() => {
                 if (resumeModalOverlay) {
                     resumeModalOverlay.classList.remove('is-active');
