@@ -1,5 +1,16 @@
 # Portal Task History
 
+## 완료일: 2026-12-29 (이력서 Word 다운로드 시 실제 표(Table) 구조 적용 완료)
+### 요청 사항 (User Request)
+- "표 형태의 word가 아니다": 원본 이력서와 동일하게 실제 Word 표(`Table`, `TableRow`, `TableCell`) 구조를 사용하여 인적사항, 학력, 보유 기술, 수행 프로젝트, 자기소개서 등이 표 형식으로 깔끔하게 출력되도록 `resume.js` 개선
+
+### 작업 목록 (Task List)
+- [x] 1. 원본 Word 파일의 표 구조 분석 (인적사항, 학력, 보유기술, 프로젝트, 자기소개서 등 표 레이아웃 매핑)
+- [x] 2. `resume.js`의 `downloadWordBtn` 로직을 `docx` 라이브러리의 `Table`, `TableRow`, `TableCell`을 활용하여 실제 표(Table) 형태로 생성되도록 구현
+- [x] 3. 생성된 Word 문서가 표 형태와 원본 서식을 정확히 유지하는지 검증
+- [x] 4. 변경 사항 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+- [x] 5. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기 완료
+
 ## 완료일: 2026-12-29 (에러 스크린샷 반영 Word 문서 파싱/손상 오류 해결 완료)
 ### 요청 사항 (User Request)
 - 에러 스크린샷 확인("일부 콘텐츠를 읽을 수 없습니다", "파일을 열 때 Word에 오류가 발생했습니다"): 원본 docx 파일 대신 `docx.js` 라이브러리를 사용하여 클라이언트 측에서 깨끗하고 오류 없는 Word 문서를 동적 생성하도록 수정
