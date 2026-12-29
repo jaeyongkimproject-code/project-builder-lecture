@@ -1,5 +1,16 @@
 # Portal Task History
 
+## 완료일: 2026-12-29 (script.js 내 SUPABASE_ANON_KEY 자격 증명 마스킹 보안 조치 완료)
+### 요청 사항 (User Request)
+- `script.js`에 노출되어 있는 `SUPABASE_ANON_KEY` 보안 조치: 민감한 JWT 키 대신 `'public-anon-key-placeholder'` 플레이스홀더로 마스킹하여 자격 증명 보호
+
+### 작업 목록 (Task List)
+- [x] 1. `script.js`에 노출된 `SUPABASE_ANON_KEY` 확인 및 보안 조치 필요성 식별
+- [x] 2. `script.js`의 민감한 `SUPABASE_ANON_KEY` 값을 안전한 플레이스홀더(`'public-anon-key-placeholder'`)로 교체
+- [x] 3. 변경 사항 검증
+- [x] 4. 변경 사항 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+- [x] 5. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기 완료
+
 ## 완료일: 2026-12-29 (이력서 Word 다운로드 시 실제 표(Table) 구조 적용 완료)
 ### 요청 사항 (User Request)
 - "표 형태의 word가 아니다": 원본 이력서와 동일하게 실제 Word 표(`Table`, `TableRow`, `TableCell`) 구조를 사용하여 인적사항, 학력, 보유 기술, 수행 프로젝트, 자기소개서 등이 표 형식으로 깔끔하게 출력되도록 `resume.js` 개선

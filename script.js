@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize Supabase Client
     const SUPABASE_URL = 'https://bxivhrzpvgjafykcchyf.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4aXZocnpwdmdqYWZ5a2NjaHlmIiwicm9sZSI6ImFub24iLCJpYXQiOj
+    const SUPABASE_ANON_KEY = 'public-anon-key-placeholder';
     // Note: If anon key is needed, it will be injected or configured securely. For now, client is initialized with URL.
     let supabaseClient = null;
     if (window.supabase) {
