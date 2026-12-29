@@ -1,5 +1,14 @@
 # Portal Task History
 
+## 완료일: 2026-12-29 (원본 Word 파일 수정 금지 규칙 추가 완료)
+### 요청 사항 (User Request)
+- `word *_원본.docx` 파일은 수정하지 않도록 하는 규칙을 `GEMINI.md`에 추가
+
+### 작업 목록 (Task List)
+- [x] 1. `GEMINI.md`에 `word *_원본.docx` 수정 금지 규칙 추가 완료
+- [x] 2. 변경 사항 확인 후 로컬 커밋 및 `./scripts/push-main.sh` 푸시 완료
+- [x] 3. 완료된 작업을 `HISTORY.md`에 이동 기록하고 `README.md` 비우기 완료
+
 ## 완료일: 2026-12-28 (Word 문서 다운로드 오류 해결 완료)
 ### 요청 사항 (User Request)
 - `error_screenshot`에 있는 Word 문서 다운로드 오류("Word 문서 생성 중 오류가 발생했습니다.") 해결: `resume.html`에 `docx` 라이브러리 CDN(스크립트) 추가 및 브라우저 환경에서 `.docx` 파일 생성/다운로드 로직 정상 작동 보장
