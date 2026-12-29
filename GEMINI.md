@@ -6,3 +6,6 @@
 - `README.md`의 모든 작업이 완료되면 완료된 메시지와 요구사항을 완료된 날짜와 함께 `HISTORY.md`에 옮긴 뒤 `README.md`를 비운다.
 - 절대 임의의 원시 `git push` 대신 `./scripts/push-main.sh`를 사용한다.
 - URL이나 스크립트에 토큰을 포함하지 않는다.
+
+# File Management Rules
+- `word *_원본.docx` 형식의 파일은 원본 보존을 위해 절대 수정하지 않는다.
